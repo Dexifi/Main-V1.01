@@ -8,7 +8,7 @@ import { LendBody } from "./(components)";
 
 type Props = {};
 
-const TradePage = (props: Props) => {
+const LendPage = (props: Props) => {
   const isMobile = useMediaQuery("(max-width: 990px)");
   const isEXTRASMALL = useMediaQuery("(max-width: 370px)");
   const isClient = useIsClient();
@@ -17,7 +17,11 @@ const TradePage = (props: Props) => {
       <Toaster />
       <div className="bg-[#0d111b] relative min-h-screen w-full flex items-center flex-col">
         {isClient && <Header isMobile={isMobile} />}
-        <div className="container relative pt-4 overflow-x-hidden min-h-screen flex flex-col w-full h-max items-center gap-5">
+        <div
+          className={`container relative pt-4 min-h-screen flex flex-col w-full h-max items-center gap-5 ${
+            isMobile ? "overflow-x-hidden" : ""
+          }`}
+        >
           <div
             className="absolute -top-96 left-[calc(50% - 866px)] w-[54rem] h-[32rem] lg:h-[64rem] overflow-hidden"
             style={{
@@ -32,4 +36,4 @@ const TradePage = (props: Props) => {
   );
 };
 
-export default TradePage;
+export default LendPage;
